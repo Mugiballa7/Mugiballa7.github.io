@@ -1,61 +1,250 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tall Balla's Work</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+    <title>Santrez — Know what to build next.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        try {
+            var savedTheme = localStorage.getItem('santrez_theme');
+            if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.classList.add(savedTheme);
+        } catch (e) {}
+    </script>
 </head>
 <body>
-  <header class="big">
-    <span>Balla is <a class="underline" href="CV%20Tall%20Balla.pdf" target="_blank">open to work</a>.</span>
-  </header>
-
-  <section class="small">
-    <p class="last-seen shoutout">Hello <a class="underline" href="https://www.ublo.immo/" target="_blank">Ublo</a> team. You make property managers' lives easier. I'd love to help you do it.</p>
-
-    <footer>
-      <div>
-        <p class="no-margins"><a href="mailto:tallballa52@gmail.com">tallballa52@gmail.com</a></p>
-        <p class="no-margins"><a href="CV%20Tall%20Balla.pdf" target="_blank">CV</a></p>
-      </div>
-      <div>
-        Past Work
-        <ul class="v-list">
-          <li><a href="#caldera" data-project="caldera">Caldera</a></li>
-          <li><a href="#hackly" data-project="hackly">Hackly</a></li>
-          <li><a href="#rebelbase" data-project="rebelbase">Rebelbase</a></li>
-        </ul>
-      </div>
-    </footer>
-  </section>
-
-  <dialog class="peek" id="peek">
-    <div class="peek-inner">
-      <div class="peek-toolbar">
-        <button class="peek-btn" id="peek-expand" aria-label="Expand">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg>
+    <canvas class="sky-canvas" data-sky-canvas aria-hidden="true"></canvas>
+    <nav>
+        <a class="logo" href="#header">Santrez</a>
+        <button type="button" class="theme" aria-label="Toggle color theme">
+            <span class="material-icons theme-icon" aria-hidden="true">dark_mode</span>
         </button>
-        <button class="peek-btn" id="peek-close" aria-label="Close">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
-        </button>
-      </div>
-      <article class="peek-page">
-        <h1 class="peek-title" id="peek-title"></h1>
-        <p class="peek-ublo" id="peek-ublo" hidden></p>
-        <div class="peek-props" id="peek-props"></div>
-        <div class="peek-body" id="peek-body"></div>
-      </article>
-    </div>
-    <nav class="peek-minimap" id="peek-minimap" aria-label="Sections"></nav>
-  </dialog>
+    </nav>
 
-  <button class="scroll-to-top" id="to-top" aria-label="Scroll to top"><span>↑</span></button>
+    <main class="split">
+        <section class="intro" id="header">
+            <h1>Know what to build next.</h1>
+            <p id="smalltext">Trusted market intelligence for founders and small teams. Your smartest leverage for building better products.</p>
+            <form class="waitlist" id="waitlist">
+                <input type="email" name="email" placeholder="Enter your email" aria-label="Email" autocomplete="email" required>
+                <button class="cta" type="submit">Join waitlist</button>
+            </form>
+            <p class="form-note" id="form-note" hidden></p>
+        </section>
 
-  <script src="script.js"></script>
+        <section class="explanation">
+            <p>For decades, tech giants had the luxury to build almost anything. Yet they didn't.</p>
+            <p>Because winning wasn't just about what they could build, but knowing what was worth building, when to enter, and where to compete.</p>
+            <p>They relied on market intelligence tools built specifically for their scale:</p>
+            <ul>
+                <li>Five-figure contracts and enterprise sales calls.</li>
+                <li>Exhaustive financial databases and endless metrics.</li>
+                <li>Macro-level analysis designed for entire organizations.</li>
+            </ul>
+            <p>Today, the power to build is no longer exclusive to companies. But the tools to make better decisions haven't caught up.</p>
+            <p>We're building a new kind of market intelligence, designed for every builder:</p>
+            <ul>
+                <li>Accessibly priced.</li>
+                <li>Focused on the metrics that drive decisions.</li>
+                <li>Designed to uncover opportunities aligned with your specific strategy.</li>
+            </ul>
+        </section>
+    </main>
+
+    <dialog class="modal" id="signup-modal" aria-labelledby="modal-title">
+        <div class="modal-panel">
+            <button type="button" class="modal-close" aria-label="Close">&times;</button>
+            <div class="modal-check" aria-hidden="true"><span class="material-icons">check</span></div>
+
+            <div class="modal-step" data-step="usecase">
+                <p class="modal-eyebrow">You're on the list</p>
+                <h2 id="modal-title">Which use case fits you?</h2>
+                <div class="case-list">
+                    <button type="button" class="case" data-case="no-idea">
+                        <strong>No idea yet</strong>
+                        <span>No inspiration needed. Start with your skills, interests, or any criteria and explore potential markets with an AI agent.</span>
+                    </button>
+                    <button type="button" class="case" data-case="comparing">
+                        <strong>Comparing ideas</strong>
+                        <span>Get an exhaustive view of your target sector and discover higher-potential adjacent markets aligned with your strategy.</span>
+                    </button>
+                    <button type="button" class="case" data-case="launched">
+                        <strong>Already launched</strong>
+                        <span>Brainstorm and pressure-test new features and pain points against live market demand before shipping.</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="modal-step" data-step="market" hidden>
+                <p class="modal-eyebrow">Comparing ideas</p>
+                <h2>What market should we start with?</h2>
+                <p class="modal-copy">Tell us the market you care about. We can begin testing a few and share early work with people on the waitlist.</p>
+                <form class="market-form" id="market-form">
+                    <input type="text" name="market" placeholder="e.g. B2B fintech for SMBs" aria-label="Market" required>
+                    <button class="cta" type="submit">Continue</button>
+                </form>
+            </div>
+
+            <div class="modal-step" data-step="done" hidden>
+                <p class="modal-eyebrow">Thanks</p>
+                <h2>You're all set.</h2>
+                <p class="modal-copy">We'll keep you posted as we open early access.</p>
+                <button type="button" class="cta modal-done">Close</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="sky.js"></script>
+    <script>
+        (function () {
+            // Replace with your LaunchList form id from Embed & API → Your website
+            var FORM_ID = 'frm_43etzyjtvuj2';
+            var ENDPOINT = 'https://embed.getlaunchlist.com/f/' + FORM_ID + '/submit';
+
+            var icon = document.querySelector('.theme-icon');
+            var root = document.documentElement;
+            var form = document.getElementById('waitlist');
+            var note = document.getElementById('form-note');
+            var modal = document.getElementById('signup-modal');
+            var marketForm = document.getElementById('market-form');
+            var email = '';
+            var useCase = '';
+
+            function isDark() {
+                if (root.classList.contains('dark')) return true;
+                if (root.classList.contains('light')) return false;
+                return matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+
+            function paint() {
+                icon.textContent = isDark() ? 'light_mode' : 'dark_mode';
+            }
+
+            document.querySelector('.theme').addEventListener('click', function () {
+                var next = isDark() ? 'light' : 'dark';
+                root.classList.remove('light', 'dark');
+                root.classList.add(next);
+                localStorage.setItem('santrez_theme', next);
+                paint();
+                window.Sky?.setTheme(next);
+            });
+            paint();
+            window.Sky?.init(isDark() ? 'dark' : 'light');
+            window.Sky?.playCloudReveal(1800);
+            window.Sky?.setLoadingMotion('idle');
+
+            function showNote(text) {
+                note.hidden = !text;
+                note.textContent = text || '';
+            }
+
+            function showStep(name) {
+                modal.querySelectorAll('.modal-step').forEach(function (step) {
+                    var active = step.getAttribute('data-step') === name;
+                    step.hidden = !active;
+                    step.classList.toggle('is-active', active);
+                });
+            }
+
+            function openModal() {
+                showStep('usecase');
+                if (typeof modal.showModal === 'function') modal.showModal();
+                else modal.setAttribute('open', '');
+                requestAnimationFrame(function () {
+                    modal.classList.add('is-open');
+                });
+            }
+
+            function closeModal() {
+                modal.classList.remove('is-open');
+                window.setTimeout(function () {
+                    if (typeof modal.close === 'function') modal.close();
+                    else modal.removeAttribute('open');
+                }, 220);
+            }
+
+            function sendToLaunchList(payload) {
+                if (FORM_ID === 'frm_YOUR_ID') {
+                    return Promise.resolve({ ok: true, local: true });
+                }
+                return fetch(ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(Object.assign({ _channel: 'api' }, payload))
+                }).then(function (res) {
+                    return res.json().then(function (data) {
+                        return { ok: res.ok, data: data };
+                    });
+                });
+            }
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                showNote('');
+                var value = form.email.value.trim();
+                if (!value) return;
+
+                var button = form.querySelector('.cta');
+                button.disabled = true;
+
+                sendToLaunchList({ email: value }).then(function (result) {
+                    button.disabled = false;
+                    if (!result.ok && result.data && result.data.error) {
+                        showNote(result.data.error);
+                        return;
+                    }
+                    email = value;
+                    form.reset();
+                    openModal();
+                }).catch(function () {
+                    button.disabled = false;
+                    showNote('Something went wrong. Try again.');
+                });
+            });
+
+            modal.querySelector('.modal-close').addEventListener('click', closeModal);
+            modal.querySelector('.modal-done').addEventListener('click', closeModal);
+            modal.addEventListener('cancel', function (e) {
+                e.preventDefault();
+                closeModal();
+            });
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) closeModal();
+            });
+
+            modal.querySelectorAll('.case').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    useCase = button.getAttribute('data-case');
+                    if (useCase === 'comparing') {
+                        showStep('market');
+                        marketForm.market.focus();
+                        return;
+                    }
+                    finish({ use_case: useCase });
+                });
+            });
+
+            marketForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var market = marketForm.market.value.trim();
+                if (!market) return;
+                finish({ use_case: useCase, market: market });
+            });
+
+            function finish(answers) {
+                sendToLaunchList(Object.assign({ email: email }, answers));
+                showStep('done');
+            }
+
+        })();
+    </script>
 </body>
 </html>
