@@ -10,6 +10,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "zlpm1a7o31");
+    </script>
     <script>
         try {
             var savedTheme = localStorage.getItem('santrez_theme');
@@ -62,7 +69,6 @@
             <div class="modal-check" aria-hidden="true"><span class="material-icons">check</span></div>
 
             <div class="modal-step" data-step="usecase">
-                <p class="modal-eyebrow">You're on the list</p>
                 <h2 id="modal-title">Which use case fits you?</h2>
                 <div class="case-list">
                     <button type="button" class="case" data-case="no-idea">
@@ -81,17 +87,18 @@
             </div>
 
             <div class="modal-step" data-step="market" hidden>
-                <p class="modal-eyebrow">Comparing ideas</p>
-                <h2>What market should we start with?</h2>
-                <p class="modal-copy">Tell us the market you care about. We can begin testing a few and share early work with people on the waitlist.</p>
+                <h2>Which markets interest you?</h2>
                 <form class="market-form" id="market-form">
-                    <input type="text" name="market" placeholder="e.g. B2B fintech for SMBs" aria-label="Market" required>
-                    <button class="cta" type="submit">Continue</button>
+                    <ul class="market-list" id="market-list"></ul>
+                    <div class="market-add">
+                        <input type="text" name="market" placeholder="Add a market" aria-label="Market">
+                        <button class="cta" type="button" id="market-add">Add</button>
+                    </div>
+                    <button class="cta secondary" type="submit">Close</button>
                 </form>
             </div>
 
             <div class="modal-step" data-step="done" hidden>
-                <p class="modal-eyebrow">Thanks</p>
                 <h2>You're all set.</h2>
                 <p class="modal-copy">We'll keep you posted as we open early access.</p>
                 <button type="button" class="cta modal-done">Close</button>
@@ -112,8 +119,10 @@
             var note = document.getElementById('form-note');
             var modal = document.getElementById('signup-modal');
             var marketForm = document.getElementById('market-form');
+            var marketList = document.getElementById('market-list');
             var email = '';
             var useCase = '';
+            var markets = [];
 
             function isDark() {
                 if (root.classList.contains('dark')) return true;
@@ -224,6 +233,9 @@
                 button.addEventListener('click', function () {
                     useCase = button.getAttribute('data-case');
                     if (useCase === 'comparing') {
+                        markets = [];
+                        marketForm.market.value = '';
+                        renderMarkets();
                         showStep('market');
                         marketForm.market.focus();
                         return;
@@ -232,11 +244,48 @@
                 });
             });
 
+            function renderMarkets() {
+                marketList.innerHTML = '';
+                markets.forEach(function (name, index) {
+                    var item = document.createElement('li');
+                    item.textContent = name;
+                    var remove = document.createElement('button');
+                    remove.type = 'button';
+                    remove.setAttribute('aria-label', 'Remove ' + name);
+                    remove.textContent = '×';
+                    remove.addEventListener('click', function () {
+                        markets.splice(index, 1);
+                        renderMarkets();
+                    });
+                    item.appendChild(remove);
+                    marketList.appendChild(item);
+                });
+            }
+
+            function addMarket() {
+                var value = marketForm.market.value.trim();
+                if (!value || markets.indexOf(value) !== -1) {
+                    marketForm.market.value = '';
+                    return;
+                }
+                markets.push(value);
+                marketForm.market.value = '';
+                renderMarkets();
+            }
+
+            document.getElementById('market-add').addEventListener('click', addMarket);
+            marketForm.market.addEventListener('keydown', function (e) {
+                if (e.key !== 'Enter') return;
+                e.preventDefault();
+                addMarket();
+            });
+
             marketForm.addEventListener('submit', function (e) {
                 e.preventDefault();
-                var market = marketForm.market.value.trim();
-                if (!market) return;
-                finish({ use_case: useCase, market: market });
+                addMarket();
+                var answers = { use_case: useCase };
+                if (markets.length) answers.markets = markets.join(', ');
+                finish(answers);
             });
 
             function finish(answers) {

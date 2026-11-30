@@ -280,6 +280,17 @@ h1 {
     outline-offset: 2px;
 }
 
+.cta.secondary {
+    background: transparent;
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--text) 16%, transparent);
+}
+
+.cta.secondary:hover {
+    opacity: 1;
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
 .explanation {
     display: flex;
     flex-direction: column;
@@ -498,15 +509,8 @@ h1 {
     color: #1f9d55;
 }
 
-.modal-eyebrow {
-    color: var(--muted);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
 .modal h2 {
-    margin-top: 8px;
+    margin-top: 0;
     max-width: 16ch;
     font-size: clamp(24px, 4vw, 30px);
     font-weight: 520;
@@ -564,13 +568,45 @@ h1 {
 }
 
 .market-form {
-    display: flex;
-    align-items: stretch;
-    gap: 10px;
+    display: grid;
+    gap: 12px;
     margin-top: 22px;
-    padding: 0;
+}
+
+.market-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.market-list:empty {
+    display: none;
+}
+
+.market-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px 6px 12px;
+    border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.market-list button {
     border: 0;
     background: transparent;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.market-add {
+    display: flex;
+    gap: 10px;
 }
 
 .market-form input {
