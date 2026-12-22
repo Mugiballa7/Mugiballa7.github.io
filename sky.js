@@ -154,25 +154,39 @@ void main() {
 }`;
 
   const lightBiomes = [
-    { name: 'Clear Blue', top: '#4a9fd8', bottom: '#e8f4fc', page: '#d6ebf7', cloudSky: '#7eb8dc' },
-    { name: 'Glacier', top: '#3ab8d8', bottom: '#e8f8ff', page: '#d0eef8', cloudSky: '#80c8dc' },
-    { name: 'Soft Cerulean', top: '#5ba8e0', bottom: '#f0f7fd', page: '#dceef8', cloudSky: '#8ec0e4' },
-    { name: 'Sky Wash', top: '#6bb0e8', bottom: '#eef6fc', page: '#ddeff8', cloudSky: '#94c4e6' },
-    { name: 'Pale Azure', top: '#58a4d4', bottom: '#eaf5fb', page: '#d8ecf6', cloudSky: '#86bcd8' },
-    { name: 'Daylight Blue', top: '#4296d0', bottom: '#e6f3fa', page: '#d2e8f4', cloudSky: '#78b4d8' },
-    { name: 'Cool Horizon', top: '#4ea8c8', bottom: '#eaf8fc', page: '#d6eef6', cloudSky: '#82c0d4' },
-    { name: 'Powder Sky', top: '#6aa8d8', bottom: '#f2f8fc', page: '#e0eef6', cloudSky: '#98c4e0' },
+    { name: 'Noon', top: '#1f6fbe', bottom: '#d5edff', page: '#c5e4f8', cloudSky: '#8ec4e8' },
+    { name: 'Morning', top: '#4a96d4', bottom: '#f4f8fc', page: '#e4f0f8', cloudSky: '#b7d4ea' },
+    { name: 'Haze', top: '#7aa0c4', bottom: '#f6efe4', page: '#e7e0d4', cloudSky: '#d4c8b4' },
+    { name: 'Overcast', top: '#8d9bab', bottom: '#e7edf2', page: '#d5dee6', cloudSky: '#c5d0da' },
+    { name: 'Dawn', top: '#5d6f98', bottom: '#f6c7a4', page: '#f0d0bc', cloudSky: '#e4b89a' },
+    { name: 'Sunset', top: '#3c4d78', bottom: '#f09a62', page: '#e8b090', cloudSky: '#e0a888' },
+    { name: 'Golden', top: '#c46a3c', bottom: '#ffe3b8', page: '#f6d2a4', cloudSky: '#f0c090' },
+    { name: 'Winter', top: '#a8c0d6', bottom: '#f6f8fb', page: '#e4ebf2', cloudSky: '#d5e0ea' },
+    { name: 'Storm', top: '#46586c', bottom: '#c5d0db', page: '#aebcc8', cloudSky: '#8ea0b0' },
+    { name: 'Tropical', top: '#1680c8', bottom: '#b6e6f8', page: '#9fd4ee', cloudSky: '#7ec8ea' },
+    { name: 'Desert', top: '#3f8ec8', bottom: '#f6e0c0', page: '#edd4b0', cloudSky: '#e4c8a4' },
+    { name: 'Deep blue', top: '#0e4c8c', bottom: '#b7daf4', page: '#9ec8e6', cloudSky: '#6aadd4' },
+    { name: 'Dusk', top: '#6a5878', bottom: '#f2c4ae', page: '#e4b8aa', cloudSky: '#d8a898' },
+    { name: 'Pale', top: '#9eb6d0', bottom: '#f3f6fb', page: '#e2eaf3', cloudSky: '#d0dce8' },
   ];
 
   const darkBiomes = [
-    { name: 'Bordeaux Night', top: '#2a0f1a', bottom: '#6a2848', page: '#3a1828', cloudSky: '#4a2038' },
-    { name: 'Aurora Deep', top: '#0a2838', bottom: '#1a5848', page: '#143028', cloudSky: '#1a4048' },
-    { name: 'Molten Copper', top: '#1a1008', bottom: '#4a3020', page: '#2a1c14', cloudSky: '#3a2820' },
-    { name: 'Velvet Plum', top: '#1a1028', bottom: '#3a2858', page: '#281838', cloudSky: '#302048' },
-    { name: 'Petrol Haze', top: '#081828', bottom: '#183858', page: '#102838', cloudSky: '#143040' },
-    { name: 'Moss & Ember', top: '#141a10', bottom: '#2a3818', page: '#1c2414', cloudSky: '#243020' },
-    { name: 'Wine & Smoke', top: '#280818', bottom: '#4a1838', page: '#341024', cloudSky: '#401830' },
-    { name: 'Slate Aurora', top: '#101828', bottom: '#284858', page: '#1c3040', cloudSky: '#243848' },
+    { name: 'Midnight', top: '#050814', bottom: '#141c32', page: '#101828', cloudSky: '#1a2438' },
+    { name: 'Navy', top: '#070d1c', bottom: '#1c2c4e', page: '#152038', cloudSky: '#24324c' },
+    { name: 'Twilight', top: '#10182e', bottom: '#2e4470', page: '#1c2c4c', cloudSky: '#2a3c5c' },
+    { name: 'Dusk', top: '#1a1020', bottom: '#c46b58', page: '#4a2830', cloudSky: '#5a3840' },
+    { name: 'Last light', top: '#221428', bottom: '#e09468', page: '#5a3830', cloudSky: '#6a4840' },
+    { name: 'Indigo', top: '#0a0c18', bottom: '#2c2454', page: '#1a1838', cloudSky: '#2a2848' },
+    { name: 'Moon', top: '#0e121c', bottom: '#2e384c', page: '#1c2434', cloudSky: '#2a3444' },
+    { name: 'Bordeaux', top: '#2a0f1a', bottom: '#6a2848', page: '#3a1828', cloudSky: '#4a2038' },
+    { name: 'Copper', top: '#1a1008', bottom: '#4a3020', page: '#2a1c14', cloudSky: '#3a2820' },
+    { name: 'Plum', top: '#1a1028', bottom: '#3a2858', page: '#281838', cloudSky: '#302048' },
+    { name: 'Wine', top: '#280818', bottom: '#4a1838', page: '#341024', cloudSky: '#401830' },
+    { name: 'Starry', top: '#02040c', bottom: '#101a34', page: '#0c1428', cloudSky: '#1a2440' },
+    { name: 'Fog', top: '#16181e', bottom: '#3a3e48', page: '#282c34', cloudSky: '#343840' },
+    { name: 'Desert night', top: '#140e0c', bottom: '#3c2a22', page: '#281c16', cloudSky: '#342820' },
+    { name: 'Coast', top: '#061018', bottom: '#1a3054', page: '#122038', cloudSky: '#1c3048' },
+    { name: 'Violet', top: '#100818', bottom: '#3a2060', page: '#241438', cloudSky: '#301848' },
   ];
 
   const themeUi = {
@@ -402,15 +416,16 @@ void main() {
       skyTime += delta * 0.000032 * motionSpeed * drift;
     }
 
-    if (!reduceMotion.matches && displayColors && targetColors) {
-      const transitionAmount = themeShiftUntil > now ? 0.02 : 0.035;
-      stepThemeColors(transitionAmount);
-      applyThemeColors();
+    const shifting = themeShiftUntil > now;
+    if (!reduceMotion.matches && shifting && displayColors && targetColors && !colorsAreClose(displayColors, targetColors)) {
+      stepThemeColors(0.02);
     }
 
     scrollVelocity *= 0.975;
     scrollOffset += scrollVelocity + idleDriftRate * delta;
-    drawSky(now);
+
+    if (!document.hidden) drawSky(now);
+
     animationId = requestAnimationFrame(animate);
   };
 
